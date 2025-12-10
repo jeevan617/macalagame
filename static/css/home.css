@@ -1,0 +1,116 @@
+/* Home Page - Rules Page Styles */
+
+/* Shared styles are in styles/styles.css */
+/* This file contains home-specific overrides and additions */
+
+.content-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem 0;
+}
+
+.intro-section {
+    background: rgba(30, 41, 59, 0.6);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid #f59e0b;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.rules-section {
+    margin-bottom: 3rem;
+}
+
+.rules-section>h2 {
+    font-size: 2rem;
+    color: #fbbf24;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.cta-section {
+    text-align: center;
+    margin: 3rem 0;
+}
+
+.page-footer {
+    text-align: center;
+    padding: 2rem;
+    color: #64748b;
+    border-top: 1px solid rgba(100, 116, 139, 0.2);
+    margin-top: 3rem;
+}
+
+/* Game Images Section */
+.game-images-section {
+    margin-bottom: 3rem;
+}
+
+.game-images-section h2 {
+    font-size: 2rem;
+    color: #fbbf24;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.images-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.game-image-card {
+    background: rgba(30, 41, 59, 0.6);
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.game-image-card:hover {
+    border-color: #f59e0b;
+    box-shadow: 0 8px 30px rgba(251, 191, 36, 0.2);
+    transform: translateY(-5px);
+}
+
+.game-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    transition: transform 0.3s ease;
+}
+
+.game-image-card:hover .game-image {
+    transform: scale(1.05);
+}
+
+.image-caption {
+    text-align: center;
+    color: #cbd5e1;
+    font-weight: 500;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .images-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .game-image {
+        height: 200px;
+    }
+}

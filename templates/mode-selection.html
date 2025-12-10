@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Game Mode - PITMASTER</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../static/css/mode-selection.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">ಅಳಗುಳಿ ಮನೆ</div>
+            <ul class="nav-menu">
+                <li><a href="home.html" class="nav-link">Home</a></li>
+                <li><a href="mode-selection.html" class="nav-link active">Play</a></li>
+                <li><span class="nav-link" style="color: #fbbf24;" id="usernameDisplay"></span></li>
+                <li><a href="#" class="nav-link" onclick="logout()" style="color: #ef4444;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="mode-container">
+        <header class="mode-header">
+            <h1 class="title-kannada">ಅಳಗುಳಿ ಮನೆ</h1>
+            <h2 class="mode-title">Select Game Mode</h2>
+        </header>
+
+        <div class="mode-options">
+            <div class="mode-card" onclick="window.location.href='play.html?mode=pvp'">
+                <div class="mode-icon">👥</div>
+                <h3>Player vs Player</h3>
+                <p>Play against a friend on the same device</p>
+                <div class="mode-button">Play Now</div>
+            </div>
+
+            <div class="mode-card" onclick="window.location.href='difficulty-selection.html'">
+                <div class="mode-icon">🤖</div>
+                <h3>Player vs Computer</h3>
+                <p>Challenge the AI opponent</p>
+                <div class="mode-button">Select Difficulty</div>
+            </div>
+        </div>
+
+        <div class="back-link">
+            <a href="home.html">← Back to Rules</a>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+        const username = sessionStorage.getItem('username');
+
+        if (!isLoggedIn) {
+            // Redirect to login if not authenticated
+            window.location.href = 'login.html';
+        } else {
+            // Display username
+            document.getElementById('usernameDisplay').textContent = `👤 ${username}`;
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                sessionStorage.clear();
+                window.location.href = 'home.html';
+            }
+        }
+    </script>
+</body>
+
+</html>

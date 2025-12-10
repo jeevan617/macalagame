@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Difficulty - PIT MASTER</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../static/css/difficulty-selection.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">ಅಳಗುಳಿ ಮನೆ</div>
+            <ul class="nav-menu">
+                <li><a href="home.html" class="nav-link">Home</a></li>
+                <li><a href="mode-selection.html" class="nav-link active">Play</a></li>
+                <li><span class="nav-link" style="color: #fbbf24;" id="usernameDisplay"></span></li>
+                <li><a href="#" class="nav-link" onclick="logout()" style="color: #ef4444;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="difficulty-container">
+        <header class="difficulty-header">
+            <h1 class="title-kannada">ಅಳಗುಳಿ ಮನೆ</h1>
+            <h2 class="difficulty-title">Select AI Difficulty</h2>
+            <p class="difficulty-subtitle">Choose your challenge level</p>
+        </header>
+
+        <div class="difficulty-options">
+            <div class="difficulty-card beginner"
+                onclick="window.location.href='play.html?mode=pvc&difficulty=beginner'">
+                <div class="difficulty-badge">⭐</div>
+                <h3>Beginner</h3>
+                <p>Random moves, perfect for learning</p>
+                <ul class="difficulty-features">
+                    <li>Makes random valid moves</li>
+                    <li>No strategy</li>
+                    <li>Easy to beat</li>
+                </ul>
+                <div class="difficulty-button">Play Beginner</div>
+            </div>
+
+            <div class="difficulty-card moderate"
+                onclick="window.location.href='play.html?mode=pvc&difficulty=moderate'">
+                <div class="difficulty-badge">⭐⭐</div>
+                <h3>Moderate</h3>
+                <p>Basic strategy, good challenge</p>
+                <ul class="difficulty-features">
+                    <li>Looks for captures</li>
+                    <li>Takes 4-seed opportunities</li>
+                    <li>Balanced difficulty</li>
+                </ul>
+                <div class="difficulty-button">Play Moderate</div>
+            </div>
+
+            <div class="difficulty-card advanced"
+                onclick="window.location.href='play.html?mode=pvc&difficulty=advanced'">
+                <div class="difficulty-badge">⭐⭐⭐</div>
+                <h3>Advanced</h3>
+                <p>Smart AI, tough opponent</p>
+                <ul class="difficulty-features">
+                    <li>Plans multiple moves ahead</li>
+                    <li>Blocks your captures</li>
+                    <li>Very challenging</li>
+                </ul>
+                <div class="difficulty-button">Play Advanced</div>
+            </div>
+        </div>
+
+        <div class="back-link">
+            <a href="mode-selection.html">← Back to Mode Selection</a>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+        const username = sessionStorage.getItem('username');
+
+        if (!isLoggedIn) {
+            // Redirect to login if not authenticated
+            window.location.href = 'login.html';
+        } else {
+            // Display username
+            document.getElementById('usernameDisplay').textContent = `👤 ${username}`;
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                sessionStorage.clear();
+                window.location.href = 'home.html';
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIT MASTER - Traditional Indian Board Game</title>
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../static/css/home.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">ಅಳಗುಳಿ ಮನೆ</div>
+            <ul class="nav-menu">
+                <li><a href="home.html" class="nav-link active">Home</a></li>
+                <li><a href="signup.html" class="nav-link">Sign Up</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="content-container">
+        <header class="page-header">
+            <h1 class="title-kannada">ಅಳಗುಳಿ ಮನೆ</h1>
+            <h2 class="title-english">PIT MASTER</h2>
+            <p class="subtitle">A Traditional Indian Board Game</p>
+        </header>
+
+        <section class="intro-section">
+            <p>Aliguli Mane is a traditional mancala-style board game played across India. Two players compete to
+                capture the most seeds by strategically sowing and capturing from pits on the board.</p>
+        </section>
+
+        <section class="game-images-section">
+            <h2>🎲 Game Gallery</h2>
+            <div class="images-container">
+                <div class="game-image-card">
+                    <img src="../assets/ali.webp" alt="Aliguli Mane Game Board" class="game-image">
+                    <p class="image-caption">Traditional Aliguli Board</p>
+                </div>
+                <div class="game-image-card">
+                    <img src="../assets/ne.jpg" alt="Guli Seeds" class="game-image">
+                    <p class="image-caption">Game Seeds (Guli)</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="rules-section">
+            <h2>📜 Game Rules</h2>
+
+            <div class="rule-card">
+                <h3>🎯 Objective</h3>
+                <p>Capture more seeds than your opponent by the end of the game.</p>
+            </div>
+
+            <div class="rule-card">
+                <h3>🎮 Setup</h3>
+                <ul>
+                    <li><strong>Board:</strong> 14 pits arranged in 2 rows of 7</li>
+                    <li><strong>Player 1:</strong> Controls pits 1-7 (bottom row)</li>
+                    <li><strong>Player 2:</strong> Controls pits 8-14 (top row)</li>
+                    <li><strong>Starting Seeds:</strong> 5 seeds in each pit</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <h3>🌱 How to Play - Sowing</h3>
+                <ol>
+                    <li>On your turn, pick up all seeds from one of your pits</li>
+                    <li>Sow seeds <strong>clockwise</strong> (one seed per pit)</li>
+                    <li>After dropping the last seed, check the <strong>next pit</strong>:
+                        <ul>
+                            <li>If the next pit has seeds → Pick up all seeds from the <strong>next pit</strong> and
+                                continue sowing</li>
+                            <li>If the next pit is empty → Your turn ends (check for capture)</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="rule-card">
+                <h3>🎁 Capture Rules</h3>
+                <p><strong>Two Steps Ahead Capture:</strong></p>
+                <ul>
+                    <li>When your turn ends (next pit is empty), you capture from the pit <strong>2 steps ahead</strong>
+                    </li>
+                    <li>You capture seeds from that pit AND its opposite pit</li>
+                    <li>Captured seeds go to your score</li>
+                </ul>
+                <p class="example"><strong>Example:</strong> Last seed lands in pit 3, pit 4 is empty → Capture from pit
+                    5 and its opposite</p>
+            </div>
+
+            <div class="rule-card special-rule">
+                <h3>⭐ Special Rule - 4-Seed Capture</h3>
+                <p><strong>Anytime during the game:</strong></p>
+                <ul>
+                    <li>If any of your pits has <strong>exactly 4 seeds</strong>, you can tap it to capture those seeds
+                    </li>
+                    <li>This can be done even when it's not your turn!</li>
+                    <li>No visual indicator - you must spot it yourself</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <h3>🏁 Game End</h3>
+                <p>The game ends when one player has no seeds left in their pits. The other player captures all
+                    remaining seeds on their side. The player with the most seeds wins!</p>
+            </div>
+        </section>
+
+        <div class="cta-section">
+            <a href="signup.html" class="play-button">🎮 Get Started</a>
+        </div>
+    </div>
+
+    <footer class="page-footer">
+        <p>Traditional Indian Board Game • Built with ❤️</p>
+    </footer>
+</body>
+
+</html>

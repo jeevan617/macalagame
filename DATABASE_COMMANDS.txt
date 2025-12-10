@@ -1,0 +1,98 @@
+# Database Inspection Commands
+# Copy and paste these commands in your terminal to check the database
+
+# ============================================
+# BASIC COMMANDS
+# ============================================
+
+# View all tables
+sqlite3 game.db ".tables"
+
+# View users table structure
+sqlite3 game.db ".schema users"
+
+# View games table structure
+sqlite3 game.db ".schema games"
+
+# ============================================
+# VIEW DATA
+# ============================================
+
+# View all users (simple)
+sqlite3 game.db "SELECT * FROM users;"
+
+# View all users (formatted)
+sqlite3 -header -column game.db "SELECT id, username, email, created_at FROM users;"
+
+# View all games (simple)
+sqlite3 game.db "SELECT * FROM games;"
+
+# View all games with player names (formatted)
+sqlite3 -header -column game.db "SELECT g.id, u1.username as player1, COALESCE(u2.username, 'Computer') as player2, COALESCE(w.username, 'Tie') as winner, g.player1_score, g.player2_score, g.game_mode, g.played_at FROM games g LEFT JOIN users u1 ON g.player1_id = u1.id LEFT JOIN users u2 ON g.player2_id = u2.id LEFT JOIN users w ON g.winner_id = w.id ORDER BY g.played_at DESC;"
+
+# ============================================
+# STATISTICS
+# ============================================
+
+# Count total users
+sqlite3 game.db "SELECT COUNT(*) as total_users FROM users;"
+
+# Count total games
+sqlite3 game.db "SELECT COUNT(*) as total_games FROM games;"
+
+# Player statistics (wins, losses, win rate)
+sqlite3 -header -column game.db "SELECT u.username, COUNT(g.id) as total_games, SUM(CASE WHEN g.winner_id = u.id THEN 1 ELSE 0 END) as wins, SUM(CASE WHEN g.winner_id != u.id AND g.winner_id IS NOT NULL THEN 1 ELSE 0 END) as losses, ROUND(CAST(SUM(CASE WHEN g.winner_id = u.id THEN 1 ELSE 0 END) AS FLOAT) / NULLIF(COUNT(g.id), 0) * 100, 1) as win_rate FROM users u LEFT JOIN games g ON u.id IN (g.player1_id, g.player2_id) GROUP BY u.id ORDER BY wins DESC;"
+
+# Top 5 players by wins
+sqlite3 -header -column game.db "SELECT u.username, COUNT(g.id) as wins FROM users u JOIN games g ON u.id = g.winner_id GROUP BY u.id ORDER BY wins DESC LIMIT 5;"
+
+# Recent 10 games
+sqlite3 -header -column game.db "SELECT g.id, u1.username as player1, COALESCE(u2.username, 'Computer') as player2, w.username as winner, g.player1_score, g.player2_score FROM games g LEFT JOIN users u1 ON g.player1_id = u1.id LEFT JOIN users u2 ON g.player2_id = u2.id LEFT JOIN users w ON g.winner_id = w.id ORDER BY g.played_at DESC LIMIT 10;"
+
+# ============================================
+# SPECIFIC QUERIES
+# ============================================
+
+# Find user by username (replace 'jeevan' with actual username)
+sqlite3 -header -column game.db "SELECT * FROM users WHERE username = 'jeevan';"
+
+# Find all games for a specific user (replace 'jeevan' with actual username)
+sqlite3 -header -column game.db "SELECT g.id, u1.username as player1, COALESCE(u2.username, 'Computer') as player2, w.username as winner, g.player1_score, g.player2_score, g.played_at FROM games g LEFT JOIN users u1 ON g.player1_id = u1.id LEFT JOIN users u2 ON g.player2_id = u2.id LEFT JOIN users w ON g.winner_id = w.id WHERE u1.username = 'jeevan' OR u2.username = 'jeevan' ORDER BY g.played_at DESC;"
+
+# Games by mode (pvp or pvc)
+sqlite3 -header -column game.db "SELECT game_mode, COUNT(*) as count FROM games GROUP BY game_mode;"
+
+# ============================================
+# INTERACTIVE MODE
+# ============================================
+
+# Open interactive SQLite shell
+sqlite3 game.db
+
+# Once in the shell, you can use:
+# .tables              - List all tables
+# .schema users        - Show users table structure
+# .schema games        - Show games table structure
+# SELECT * FROM users; - Query users
+# SELECT * FROM games; - Query games
+# .quit                - Exit shell
+
+# ============================================
+# EXPORT DATA
+# ============================================
+
+# Export users to CSV
+sqlite3 -header -csv game.db "SELECT * FROM users;" > users.csv
+
+# Export games to CSV
+sqlite3 -header -csv game.db "SELECT * FROM games;" > games.csv
+
+# ============================================
+# BACKUP
+# ============================================
+
+# Backup database
+cp game.db game_backup_$(date +%Y%m%d_%H%M%S).db
+
+# Or use SQLite backup command
+sqlite3 game.db ".backup game_backup.db"

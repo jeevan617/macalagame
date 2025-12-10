@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play - PIT MASTER</title>
+  <link rel="stylesheet" href="../styles/styles.css?v=2">
+  <link rel="stylesheet" href="../static/css/play.css">
+
+  <!-- Load AI based on URL parameters -->
+  <script>
+    // This script runs before game.js to load the appropriate AI file
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get('mode') || 'pvp';
+      const difficulty = params.get('difficulty') || 'beginner';
+
+      // Load appropriate AI file if in PvC mode
+      if (mode === 'pvc') {
+        const aiScript = document.createElement('script');
+        aiScript.src = `../static/js/ai-${difficulty}.js`;
+        document.head.appendChild(aiScript);
+        console.log(`Loading AI: ${difficulty}`);
+      }
+    })();
+  </script>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">ಅಳಗುಳಿ ಮನೆ</div>
+      <ul class="nav-menu">
+        <li><a href="home.html" class="nav-link">Home</a></li>
+        <li><a href="play.html" class="nav-link active">Play</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <div class="title-kannada">ಅಳಗುಳಿ ಮನೆ</div>
+      <div class="title-english">PIT MASTER</div>
+    </div>
+
+    <div class="game-controls">
+      <button class="back-btn" onclick="window.history.back()">← Back</button>
+      <div id="turnIndicator" class="turn-badge">Player 1's Turn</div>
+      <button class="reset-btn" onclick="resetGame()">🔄 New Game</button>
+    </div>
+
+    <div
+      style="margin-bottom: 10px; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px; color: #cbd5e1; font-size: 0.8rem; text-align: center;">
+      <span>Debug: </span>
+      <span id="debug-player">CP: 1</span> |
+      <span id="debug-anim">Anim: false</span>
+      <button onclick="forceEndTurn()"
+        style="margin-left: 10px; background: #ef4444; color: white; border: none; padding: 2px 8px; border-radius: 4px; cursor: pointer;">Force
+        End Turn</button>
+    </div>
+
+    <div class="game-area">
+
+      <div class="store-pit" id="player2StoreContainer">
+        <div class="store-header">Player 2 Score: <span class="score-badge" id="player2Score">0</span></div>
+      </div>
+
+      <div class="board-wrapper">
+        <div class="board">
+          <div class="pits-row" id="player2Row"></div>
+          <div class="pits-row" id="player1Row"></div>
+        </div>
+      </div>
+
+      <div class="store-pit" id="player1StoreContainer">
+        <div class="store-header">Player 1 Score: <span class="score-badge" id="player1Score">0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winning Modal -->
+  <div id="winModal" class="win-modal hidden">
+    <div class="win-card">
+      <div class="confetti-container" id="confettiContainer"></div>
+      <div class="win-trophy">🏆</div>
+      <h1 class="win-title" id="winTitle">Player 1 Wins!</h1>
+      <div class="win-scores">
+        <div class="score-item">
+          <span class="score-label">Player 1</span>
+          <span class="score-value" id="finalScore1">0</span>
+        </div>
+        <div class="score-divider">VS</div>
+        <div class="score-item">
+          <span class="score-label" id="player2Label">Player 2</span>
+          <span class="score-value" id="finalScore2">0</span>
+        </div>
+      </div>
+      <div class="win-actions">
+        <button class="win-btn win-btn-primary" onclick="closeWinModal(); resetGame();">
+          🔄 Play Again
+        </button>
+        <button class="win-btn win-btn-secondary" onclick="window.location.href='home.html'">
+          🏠 Home
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../static/js/sounds.js"></script>
+  <script src="../static/js/game.js"></script>
+</body>
+
+</html>
